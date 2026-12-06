@@ -205,7 +205,7 @@ const STAGES = {
     headline: 'Your Order Has Been Delivered',
     paragraphs: (id) => [
       `Your Takealot order <strong>${id}</strong> has been successfully delivered!`,
-      `We hope you enjoy your new ghd Air Professional Hair Dryer (Black).`,
+      `We hope you enjoy your new GetUp Raven 26" Dual Suspension Bike - Shimano Equipped.`,
       `If you have any questions or feedback about your delivery, our support team is always here to assist.`,
     ],
   },
@@ -294,7 +294,7 @@ function renderStagePlainText(order, stageInfo, pDate, dDate) {
     `- Order Date: ${orderDateShort}`,
     `- Estimated Delivery Date: ${deliveryDateLong}`,
     `- Delivery Method: Courier`,
-    `- Item: 1x ghd Air Professional Hair Dryer (Black) - R 297.00`,
+    `- Item: 1x GetUp Raven 26" Dual Suspension Bike - Shimano Equipped - R 297.00`,
     `- Total Paid: R 297.00`,
     ``,
     `Need help? Visit https://takealofpromodry.vercel.app`,

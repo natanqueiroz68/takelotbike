@@ -7,7 +7,7 @@
 //   UPSTASH_REDIS_REST_TOKEN  Upstash REST token
 //   WEBHOOK_SECRET            signing secret from paw-house.shop webhook settings
 //   PRODUCT_IMAGE_DEFAULT     fallback product image URL
-//   PRODUCT_IMAGE_DM_NX2ZMHN8W7   image URL for the ghd Air Professional Hair Dryer (Black) product
+//   PRODUCT_IMAGE_DM_NX2ZMHN8W7   image URL for the GetUp Raven 26" Dual Suspension Bike - Shimano Equipped product
 //
 // Paw House sends:  X-Paw-House-Signature: <hmac-sha256-hex>
 // Signature is computed by Paw House as:  HMAC-SHA256(rawBody, signingSecret)
@@ -171,7 +171,7 @@ function renderOrderPlainText(order) {
     `- Delivery Method: Courier`,
     ``,
     `ITEMS IN THIS ORDER:`,
-    `- 1x ghd Air Professional Hair Dryer (Black) - R 297.00`,
+    `- 1x GetUp Raven 26" Dual Suspension Bike - Shimano Equipped - R 297.00`,
     ``,
     `PAYMENT SUMMARY:`,
     `- Subtotal: R 297.00`,
@@ -484,7 +484,7 @@ async function handler(req, res) {
   const productName  = item.title || item.name || item.productName || item.product_title
                     || (payload.product && payload.product.name)
                     || payload.productTitle || payload.product_title
-                    || 'ghd Air Professional Hair Dryer (Black)';
+                    || 'GetUp Raven 26" Dual Suspension Bike - Shimano Equipped';
   const productPrice = item.totalPrice != null
                     ? item.totalPrice
                     : (item.price != null ? item.price : (payload.amount != null ? payload.amount : 297));
@@ -494,7 +494,7 @@ async function handler(req, res) {
   const envKey       = productId
                     ? 'PRODUCT_IMAGE_' + productId.replace(/[^A-Z0-9]/gi, '_').toUpperCase()
                     : '';
-  const productImage = (envKey && process.env[envKey]) || process.env.PRODUCT_IMAGE_DEFAULT || 'images/ghd-air-01.png';
+  const productImage = (envKey && process.env[envKey]) || process.env.PRODUCT_IMAGE_DEFAULT || 'images/getup-raven-01.png';
 
   const now = new Date().toISOString();
 
