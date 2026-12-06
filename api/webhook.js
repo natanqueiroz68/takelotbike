@@ -19,16 +19,18 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 
-const REDIS_URL   = process.env.UPSTASH_REDIS_REST_KV_REST_API_URL
+const REDIS_URL   = process.env.UPSTASH_REDIS_REST_URL_KV_REST_API_URL
+  || process.env.UPSTASH_REDIS_REST_KV_REST_API_URL
   || process.env.UPSTASH_REDIS_REST_URL
   || process.env.KV_REST_API_URL
   || process.env.REDIS_URL
-  || 'https://major-dane-201951.upstash.io';
-const REDIS_TOKEN = process.env.UPSTASH_REDIS_REST_KV_REST_API_TOKEN
+  || 'https://notable-vervet-248914.upstash.io';
+const REDIS_TOKEN = process.env.UPSTASH_REDIS_REST_URL_KV_REST_API_TOKEN
+  || process.env.UPSTASH_REDIS_REST_KV_REST_API_TOKEN
   || process.env.UPSTASH_REDIS_REST_TOKEN
   || process.env.KV_REST_API_TOKEN
   || process.env.REDIS_TOKEN
-  || 'gQAAAAAAAxTfAAIgcDFjZTMzN2I4YjNjYWI0MTljODNlOTFiNGY2NTEzNTBhZA';
+  || 'gQAAAAAAA8xSAAIgcDJmOTY5N2M2ZGExYTI0YzAxODc4Mzc5OTBmYmJmMWNmNw';
 const SECRET      = process.env.WEBHOOK_SECRET;
 
 // ── Vercel config: MUST disable body parser to access raw bytes for HMAC ──────
