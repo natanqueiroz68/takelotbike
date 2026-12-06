@@ -171,12 +171,12 @@ function renderOrderPlainText(order) {
     `- Delivery Method: Courier`,
     ``,
     `ITEMS IN THIS ORDER:`,
-    `- 1x GetUp Raven 26" Dual Suspension Bike - Shimano Equipped - R 297.00`,
+    `- 1x GetUp Raven 26" Dual Suspension Bike - Shimano Equipped - R 599.00`,
     ``,
     `PAYMENT SUMMARY:`,
-    `- Subtotal: R 297.00`,
+    `- Subtotal: R 599.00`,
     `- Shipping: Free`,
-    `- Total Paid: R 297.00`,
+    `- Total Paid: R 599.00`,
     ``,
     `TRACK YOUR ORDER:`,
     `${trackUrl}`,
@@ -487,7 +487,7 @@ async function handler(req, res) {
                     || 'GetUp Raven 26" Dual Suspension Bike - Shimano Equipped';
   const productPrice = item.totalPrice != null
                     ? item.totalPrice
-                    : (item.price != null ? item.price : (payload.amount != null ? payload.amount : 297));
+                    : (item.price != null ? item.price : (payload.amount != null ? payload.amount : 599));
   const currency     = item.currency || payload.currency || 'ZAR';
 
   // Product image: per-product env var or default
