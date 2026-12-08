@@ -380,7 +380,7 @@ module.exports = async function handler(req, res) {
         customer_name: (req.query.name || 'Customer').trim(),
         customer_email: (req.query.to || req.query.email || '').trim(),
         customer_phone: '',
-        product_id: 'dm-zjd5ufyqds',
+        product_id: 'dm-2febde58-129a-4cbf-8d08-a518900520fb',
         product_name: 'GetUp Raven 26" Dual Suspension Bike - Shimano Equipped',
         product_price: 599,
         currency: 'ZAR',
