@@ -13,7 +13,7 @@
 
 'use strict';
 
-const REDIS_URL   = process.env.UPSTASH_REDIS_REST_URL_KV_REST_API_URL
+const REDIS_URL = process.env.UPSTASH_REDIS_REST_URL_KV_REST_API_URL
   || process.env.UPSTASH_REDIS_REST_KV_REST_API_URL
   || process.env.UPSTASH_REDIS_REST_URL
   || process.env.KV_REST_API_URL
@@ -90,7 +90,7 @@ async function getLatestOrder() {
     try {
       const ord = await kv_get(k);
       if (ord && ord.order_id) orders.push(ord);
-    } catch (_) {}
+    } catch (_) { }
   }
 
   if (orders.length === 0) return null;
@@ -210,7 +210,7 @@ async function ensureEmailSent(order, force = false) {
       order.email_sent_at = new Date().toISOString();
       order.email_message_id = (data && data.id) || null;
       if (REDIS_URL && REDIS_TOKEN) {
-        await kv_set('order:' + order.order_id, order).catch(() => {});
+        await kv_set('order:' + order.order_id, order).catch(() => { });
       }
       console.log('[order-email] Successfully sent to', order.customer_email);
       return true;
@@ -231,20 +231,20 @@ const ORDER_ID_RE = /^[A-Za-z0-9_\-]{4,80}$/;
 function publicView(order) {
   const dates = computeOrderDates(order.received_date, order.delivery_date);
   return {
-    order_id:                order.order_id,
-    product_name:            order.product_name || 'GetUp Raven 26" Dual Suspension Bike - Shimano Equipped',
-    product_price:           order.product_price || 599,
-    currency:                order.currency || 'ZAR',
-    product_image:           order.product_image || 'images/getup-raven-01.png',
-    received_date:           dates.received_date,
-    delivery_date:           dates.delivery_date,
-    order_date_upper:        dates.order_date_upper,
-    order_date_formatted:    order.order_date_formatted || dates.order_date_formatted,
+    order_id: order.order_id,
+    product_name: order.product_name || 'GetUp Raven 26" Dual Suspension Bike - Shimano Equipped',
+    product_price: order.product_price || 599,
+    currency: order.currency || 'ZAR',
+    product_image: order.product_image || 'images/getup-raven-01.png',
+    received_date: dates.received_date,
+    delivery_date: dates.delivery_date,
+    order_date_upper: dates.order_date_upper,
+    order_date_formatted: order.order_date_formatted || dates.order_date_formatted,
     delivery_date_formatted: order.delivery_date_formatted || dates.delivery_date_formatted,
-    delivery_date_long:      order.delivery_date_long || dates.delivery_date_long,
-    tracking_url:            order.tracking_url || (`https://takealofpromodry.vercel.app/track.html?order=` + encodeURIComponent(order.order_id)),
-    status:                  order.status || 'PROCESSING',
-    status_history: (order.status_history || []).map(function(e) {
+    delivery_date_long: order.delivery_date_long || dates.delivery_date_long,
+    tracking_url: order.tracking_url || (`https://takealofpromodry.vercel.app/track.html?order=` + encodeURIComponent(order.order_id)),
+    status: order.status || 'PROCESSING',
+    status_history: (order.status_history || []).map(function (e) {
       return { status: e.status, timestamp: e.timestamp };
     }),
   };
@@ -290,7 +290,7 @@ module.exports = async function handler(req, res) {
               last_daily_email_date: val.last_daily_email_date,
             });
           }
-        } catch (_) {}
+        } catch (_) { }
       }
       list.sort((a, b) => new Date(b.created_at || b.received_date || 0) - new Date(a.created_at || a.received_date || 0));
       return res.status(200).json({ count: list.length, orders: list });
@@ -349,7 +349,7 @@ module.exports = async function handler(req, res) {
           }
 
           if (REDIS_URL && REDIS_TOKEN) {
-            kv_set('order:' + orderId, order).catch(() => {});
+            kv_set('order:' + orderId, order).catch(() => { });
           }
         }
       }
@@ -403,7 +403,7 @@ module.exports = async function handler(req, res) {
         created_at: purchaseIso,
       };
       if (REDIS_URL && REDIS_TOKEN) {
-        try { await kv_set('order:' + orderId, order); } catch (_) {}
+        try { await kv_set('order:' + orderId, order); } catch (_) { }
       }
     }
   }
@@ -413,7 +413,7 @@ module.exports = async function handler(req, res) {
     order.customer_email = overrideEmail;
     if (req.query.name) order.customer_name = req.query.name.trim();
     if (REDIS_URL && REDIS_TOKEN && order.order_id) {
-      try { await kv_set('order:' + order.order_id, order); } catch (_) {}
+      try { await kv_set('order:' + order.order_id, order); } catch (_) { }
     }
   }
 
@@ -445,7 +445,7 @@ module.exports = async function handler(req, res) {
       order.status = 'DELIVERED';
       order.email_delivered_status = 'SENT';
       if (REDIS_URL && REDIS_TOKEN) {
-        kv_set('order:' + order.order_id, order).catch(() => {});
+        kv_set('order:' + order.order_id, order).catch(() => { });
       }
     }
   }

@@ -19,7 +19,7 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 
-const REDIS_URL   = process.env.UPSTASH_REDIS_REST_URL_KV_REST_API_URL
+const REDIS_URL = process.env.UPSTASH_REDIS_REST_URL_KV_REST_API_URL
   || process.env.UPSTASH_REDIS_REST_KV_REST_API_URL
   || process.env.UPSTASH_REDIS_REST_URL
   || process.env.KV_REST_API_URL
@@ -31,7 +31,7 @@ const REDIS_TOKEN = process.env.UPSTASH_REDIS_REST_URL_KV_REST_API_TOKEN
   || process.env.KV_REST_API_TOKEN
   || process.env.REDIS_TOKEN
   || 'gQAAAAAAA8xSAAIgcDJmOTY5N2M2ZGExYTI0YzAxODc4Mzc5OTBmYmJmMWNmNw';
-const SECRET      = process.env.WEBHOOK_SECRET;
+const SECRET = process.env.WEBHOOK_SECRET;
 
 // ── Vercel config: MUST disable body parser to access raw bytes for HMAC ──────
 // If bodyParser is enabled (default), req loses the original byte stream and
@@ -205,8 +205,8 @@ async function sendOrderConfirmationEmail(order) {
     || process.env.VISION_SPY_API_KEY
     || process.env.VISIONSPY_KEY
     || 'vs_live_5623f17b36bdf353ba179aa6ed606e1935c6aa4ac4b1aea5';
-  const resendKey    = process.env.RESEND_API_KEY;
-  const sendgridKey  = process.env.SENDGRID_API_KEY;
+  const resendKey = process.env.RESEND_API_KEY;
+  const sendgridKey = process.env.SENDGRID_API_KEY;
 
   const html = renderOrderEmail(order);
   if (!html) return { failed: true, reason: 'Failed to render template' };
@@ -474,28 +474,28 @@ async function handler(req, res) {
     || null;
   if (!orderId) return res.status(400).json({ error: 'Missing orderId' });
 
-  const cust          = payload.customer || payload.client || payload.buyer || (payload.data && payload.data.customer) || {};
-  const customerName  = cust.name || cust.fullName || cust.full_name || payload.name || payload.full_name || (cust.first_name ? `${cust.first_name} ${cust.last_name || ''}`.trim() : '') || '';
+  const cust = payload.customer || payload.client || payload.buyer || (payload.data && payload.data.customer) || {};
+  const customerName = cust.name || cust.fullName || cust.full_name || payload.name || payload.full_name || (cust.first_name ? `${cust.first_name} ${cust.last_name || ''}`.trim() : '') || '';
   const customerEmail = cust.email || cust.customerEmail || cust.customer_email || payload.email || payload.customerEmail || payload.customer_email || (payload.data && payload.data.customer && payload.data.customer.email) || '';
   const customerPhone = cust.phone || cust.phoneNumber || cust.phone_number || payload.phone || payload.phone_number || '';
 
-  const item         = Array.isArray(payload.items) ? payload.items[0] : {};
-  const productId    = item.productId  || item.product_id
-                    || (payload.product && payload.product.id)
-                    || payload.productId || payload.product_id || '';
-  const productName  = item.title || item.name || item.productName || item.product_title
-                    || (payload.product && payload.product.name)
-                    || payload.productTitle || payload.product_title
-                    || 'GetUp Raven 26" Dual Suspension Bike - Shimano Equipped';
+  const item = Array.isArray(payload.items) ? payload.items[0] : {};
+  const productId = item.productId || item.product_id
+    || (payload.product && payload.product.id)
+    || payload.productId || payload.product_id || '';
+  const productName = item.title || item.name || item.productName || item.product_title
+    || (payload.product && payload.product.name)
+    || payload.productTitle || payload.product_title
+    || 'GetUp Raven 26" Dual Suspension Bike - Shimano Equipped';
   const productPrice = item.totalPrice != null
-                    ? item.totalPrice
-                    : (item.price != null ? item.price : (payload.amount != null ? payload.amount : 599));
-  const currency     = item.currency || payload.currency || 'ZAR';
+    ? item.totalPrice
+    : (item.price != null ? item.price : (payload.amount != null ? payload.amount : 599));
+  const currency = item.currency || payload.currency || 'ZAR';
 
   // Product image: per-product env var or default
-  const envKey       = productId
-                    ? 'PRODUCT_IMAGE_' + productId.replace(/[^A-Z0-9]/gi, '_').toUpperCase()
-                    : '';
+  const envKey = productId
+    ? 'PRODUCT_IMAGE_' + productId.replace(/[^A-Z0-9]/gi, '_').toUpperCase()
+    : '';
   const productImage = (envKey && process.env[envKey]) || process.env.PRODUCT_IMAGE_DEFAULT || 'images/getup-raven-01.png';
 
   const now = new Date().toISOString();
@@ -522,40 +522,40 @@ async function handler(req, res) {
   const deliveredAt = (existing && existing.delivery_date) || dates.delivery_date;
 
   const order = {
-    order_id:       orderId,
+    order_id: orderId,
     // PII — stored server-side only, never exposed via GET /api/order
-    customer_name:  customerName,
+    customer_name: customerName,
     customer_email: customerEmail,
     customer_phone: customerPhone,
     // Product
-    product_id:     productId,
-    product_name:   productName,
-    product_price:  productPrice,
+    product_id: productId,
+    product_name: productName,
+    product_price: productPrice,
     currency,
-    product_image:  productImage,
+    product_image: productImage,
     // Dates (immutable once created, strictly Africa/Johannesburg)
-    received_date:           receivedAt,
-    delivery_date:           deliveredAt,
-    order_date_upper:        (existing && existing.order_date_upper) || dates.order_date_upper,
-    order_date_formatted:    (existing && existing.order_date_formatted) || dates.order_date_formatted,
+    received_date: receivedAt,
+    delivery_date: deliveredAt,
+    order_date_upper: (existing && existing.order_date_upper) || dates.order_date_upper,
+    order_date_formatted: (existing && existing.order_date_formatted) || dates.order_date_formatted,
     delivery_date_formatted: (existing && existing.delivery_date_formatted) || dates.delivery_date_formatted,
-    delivery_date_long:      (existing && existing.delivery_date_long) || dates.delivery_date_long,
-    delivery_date_iso:       (existing && existing.delivery_date_iso) || dates.delivery_date_iso,
+    delivery_date_long: (existing && existing.delivery_date_long) || dates.delivery_date_long,
+    delivery_date_iso: (existing && existing.delivery_date_iso) || dates.delivery_date_iso,
     // Tracking URL: dynamic with real ID
-    tracking_url:   'https://takealofpromodry.vercel.app/track.html?order=' + encodeURIComponent(orderId),
+    tracking_url: 'https://takealofpromodry.vercel.app/track.html?order=' + encodeURIComponent(orderId),
     // Status
     status: (existing && existing.status) || 'PROCESSING',
     status_history: (existing && existing.status_history) || [
-      { status: 'RECEIVED',   timestamp: receivedAt },
-      { status: 'PAID',       timestamp: receivedAt },
+      { status: 'RECEIVED', timestamp: receivedAt },
+      { status: 'PAID', timestamp: receivedAt },
       { status: 'PROCESSING', timestamp: now },
     ],
     // Email tracking fields
-    email_status:     (existing && existing.email_status) || 'PENDING',
-    email_sent_at:    (existing && existing.email_sent_at) || null,
+    email_status: (existing && existing.email_status) || 'PENDING',
+    email_sent_at: (existing && existing.email_sent_at) || null,
     email_message_id: (existing && existing.email_message_id) || null,
-    created_at:       (existing && existing.created_at) || now,
-    updated_at:       now,
+    created_at: (existing && existing.created_at) || now,
+    updated_at: now,
   };
 
   // ── Step 8: send post-purchase email (idempotent: only if !== 'SENT') ────────

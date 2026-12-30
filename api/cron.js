@@ -12,7 +12,7 @@
 
 'use strict';
 
-const REDIS_URL   = process.env.UPSTASH_REDIS_REST_URL_KV_REST_API_URL
+const REDIS_URL = process.env.UPSTASH_REDIS_REST_URL_KV_REST_API_URL
   || process.env.UPSTASH_REDIS_REST_KV_REST_API_URL
   || process.env.UPSTASH_REDIS_REST_URL
   || process.env.KV_REST_API_URL
@@ -227,7 +227,7 @@ function loadBaseEmailTemplate() {
         const c = fs.readFileSync(p, 'utf8');
         if (c) return c;
       }
-    } catch (_) {}
+    } catch (_) { }
   }
   return null;
 }
@@ -351,7 +351,7 @@ async function processOrderDailyEmail(order, options = {}) {
   // 2. Ensure delivery_date exists strictly 8 calendar days from purchase
   if (!order.delivery_date) {
     order.delivery_date = new Date(pDate.getTime() + 8 * 86400000).toISOString();
-    await kv_set('order:' + orderId, order).catch(() => {});
+    await kv_set('order:' + orderId, order).catch(() => { });
   }
   const dDate = new Date(order.delivery_date);
 
@@ -375,7 +375,7 @@ async function processOrderDailyEmail(order, options = {}) {
     if (order.status !== 'DELIVERED') {
       order.status = 'DELIVERED';
       order.email_delivered_status = 'SENT';
-      await kv_set('order:' + orderId, order).catch(() => {});
+      await kv_set('order:' + orderId, order).catch(() => { });
     }
     return {
       order_id: orderId,
@@ -442,7 +442,7 @@ async function processOrderDailyEmail(order, options = {}) {
     message_id: (sendRes.data && sendRes.data.id) || null,
   });
 
-  await kv_set('order:' + orderId, order).catch(() => {});
+  await kv_set('order:' + orderId, order).catch(() => { });
   console.log(`[cron] Successfully sent stage ${daysElapsed} (${stageInfo.headline}) to ${email} for order ${orderId}`);
 
   return {
@@ -511,7 +511,7 @@ module.exports = async function handler(req, res) {
           if (ord && ord.order_id) {
             ordersToProcess.push(ord);
           }
-        } catch (_) {}
+        } catch (_) { }
       }
     }
 
